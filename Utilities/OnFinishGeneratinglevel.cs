@@ -15,7 +15,7 @@ public static partial class Utils
         elevator = UnityEngine.Object.FindObjectOfType<MineshaftElevatorController>();
 
         currentLevelTrees = GameObject.FindGameObjectsWithTag("Tree");
-        logger.LogDebug($"{Utils.currentLevelTrees.Count()} trees found!");
+        loggerE?.LogDebug($"{Utils.currentLevelTrees.Count()} trees found!");
 
         SetRandoms();
 

@@ -309,7 +309,7 @@ namespace SnowyLib
                 }
             }
 
-            logger.LogDebug($"Changed player size to {player.thisPlayerBody.localScale}");
+            loggerE?.LogDebug($"Changed player size to {player.thisPlayerBody.localScale}");
         }
 
         [System.Obsolete("Use ChangePlayerSizeSynced instead", true)]
@@ -341,6 +341,11 @@ namespace SnowyLib
         public static void DespawnHeldObjectSynced(this PlayerControllerB player)
         {
             NetworkHandler.Instance.DespawnHeldObjectRpc(player.actualClientId);
+        }
+
+        public static bool PlayerIsTargetable(this PlayerControllerB player)
+        {
+            return player.isPlayerControlled && !player.isPlayerDead && player.inAnimationWithEnemy == null && player.sinkingValue < 0.73f;
         }
     }
 }

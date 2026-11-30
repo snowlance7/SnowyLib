@@ -152,7 +152,7 @@ public class ItemDropshipConditionalOperation(List<OperationCondition> condition
     public override void OnInteract(PlayerControllerB player)
     {
         var satisfiedCondition = conditions.FirstOrDefault(x => x.condition.Invoke(player));
-        if (satisfiedCondition == null) { logger.LogDebug("No conditionals met"); return; }
+        if (satisfiedCondition == null) { loggerE?.LogDebug("No conditionals met"); return; }
         conditions.Remove(satisfiedCondition);
 
         if (conditions.Count > 0)
@@ -196,7 +196,7 @@ internal static class Patches
 
             if (ItemDropshipOperations.orderedItems.Count > 0)
             {
-                logger.LogDebug($"Spawning {ItemDropshipOperations.orderedItems.Count} items from dropship");
+                loggerE?.LogDebug($"Spawning {ItemDropshipOperations.orderedItems.Count} items from dropship");
 
                 foreach (DeliverableItem item in ItemDropshipOperations.orderedItems)
                 {
@@ -213,7 +213,7 @@ internal static class Patches
             {
                 ItemDropshipOperations.currentOperation.inProgress = true;
                 ItemDropshipOperations.currentOperation.OnShipDoorsOpened();
-                logger.LogDebug("ItemDropship operation started");
+                loggerE?.LogDebug("ItemDropship operation started");
             }
         }
         catch (Exception e)

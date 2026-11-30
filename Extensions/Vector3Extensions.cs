@@ -1,6 +1,8 @@
-﻿using GameNetcodeStuff;
+﻿using Dawn.Utils;
+using GameNetcodeStuff;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace SnowyLib
 {
@@ -71,6 +73,11 @@ namespace SnowyLib
         public static bool IsOutside(this Vector3 position)
         {
             return position.y > -80f;
+        }
+
+        public static Vector3 GetRandomNavMeshPositionInRadius(this Vector3 origin, float minRadius, float maxRadius, float maxSampleDistance = 1f, int areaMask = -1, int maxAttempts = 30)
+        {
+            return Utils.GetRandomNavMeshPositionInRadius(origin, minRadius, maxRadius, maxSampleDistance, areaMask, maxAttempts);
         }
     }
 }

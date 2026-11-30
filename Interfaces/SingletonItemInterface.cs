@@ -36,7 +36,7 @@ namespace SnowyLib
                     int randomWeightedIndexList = RoundManager.Instance.GetRandomWeightedIndexList(spawnableScrapRarities);
                     Item replacementItem = spawnableScrap[randomWeightedIndexList].spawnableItem;
                     int replacementItemValue = (int)(UnityEngine.Random.Range(replacementItem.minValue, replacementItem.maxValue) * RoundManager.Instance.scrapValueMultiplier);
-                    logger.LogDebug($"Only one {__instance.itemProperties.name} instance can be spawned, replacing duplicate with {replacementItem.name} with a scrap value of {replacementItemValue}");
+                    loggerE?.LogDebug($"Only one {__instance.itemProperties.name} instance can be spawned, replacing duplicate with {replacementItem.name} with a scrap value of {replacementItemValue}");
 
                     var spawnPos = __instance.transform.position + Vector3.up * 0.25f;
                     GrabbableObject spawnedReplacementItem = Utils.SpawnItem(replacementItem.GetDawnInfo().TypedKey, spawnPos)!;

@@ -11,13 +11,15 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
 using UnityEngine.InputSystem.Utilities;
+using UnityEngine.Rendering.HighDefinition;
 using static SnowyLib.Plugin;
 
 namespace SnowyLib;
 
 public static partial class Utils
 {
-    public static bool testing => cfgTesting.Value;
+    [StaticConfig] public static bool testing => PluginInstance.Config.Bind("Debugging", "Testing", false, "For debugging purposes").Value;
+    [StaticConfig] public static bool extendedLogging => PluginInstance.Config.Bind("Debugging", "Extended Logging", false, "Shows more logs for debugging purposes").Value;
 
     public static bool inTestRoom => StartOfRound.Instance?.testRoom != null;
     public static bool DEBUG_disableSpawning = false;
@@ -630,7 +632,7 @@ public static partial class Utils
             }
         }
 
-        logger.LogDebug($"Got largest collider: {largest.name} | Enabled: {largest.enabled} | Size: {largest.bounds.size} | Volume: {largestVolume}");
+        loggerE?.LogDebug($"Got largest collider: {largest.name} | Enabled: {largest.enabled} | Size: {largest.bounds.size} | Volume: {largestVolume}");
 
         return largest;
     }
@@ -787,7 +789,7 @@ public static partial class Utils
 
     private static void DoAdStuff(string top, string bottom)
     {
-        logger.LogDebug($"Do Ad Stuff: {top} {bottom}");
+        loggerE?.LogDebug($"Do Ad Stuff: {top} {bottom}");
         var hm = HUDManager.Instance;
         hm.advertTopText.text = top;
         hm.advertBottomText.text = bottom;
@@ -1177,5 +1179,26 @@ public static partial class Utils
         }
 
         return path;
+    }
+
+    public static Vector3 GetRandomNavMeshPositionInRadius(Vector3 origin, float minRadius, float maxRadius, float maxSampleDistance = 1f, int areaMask = -1, int maxAttempts = 30)
+    {
+        for (int i = 0; i < maxAttempts; i++)
+        {
+            Vector3 randomDirection = UnityEngine.Random.onUnitSphere;
+            Vector3 randomPos = origin + randomDirection * UnityEngine.Random.Range(minRadius, maxRadius);
+
+            if (NavMesh.SamplePosition(randomPos, out NavMeshHit hit, maxSampleDistance, areaMask))
+            {
+                float distance = Vector3.Distance(origin, hit.position);
+
+                if (distance >= minRadius && distance <= maxRadius)
+                {
+                    return hit.position;
+                }
+            }
+        }
+
+        return origin;
     }
 }

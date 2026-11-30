@@ -27,7 +27,7 @@ namespace SnowyLib
             hideFlags = HideFlags.HideAndDontSave;
             Instance = this;
 
-            logger.LogDebug("NetworkHandler spawned");
+            loggerE?.LogDebug("NetworkHandler spawned");
             base.OnNetworkSpawn();
         }
 
@@ -90,7 +90,7 @@ namespace SnowyLib
         {
             if (!netRef.TryGet(out NetworkObject netObj)) { return; }
             if (!netObj.TryGetComponent(out GrabbableObject grabObj)) { return; }
-            logger.LogDebug($"Setting scrap value of {grabObj.name} to {value}");
+            loggerE?.LogDebug($"Setting scrap value of {grabObj.name} to {value}");
             grabObj.SetScrapValue(value);
         }
 

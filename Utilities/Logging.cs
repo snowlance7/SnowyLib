@@ -135,10 +135,10 @@ public static partial class Utils
     {
         string[] names = GetLayerNames(layerMask);
 
-        logger.LogDebug($"Layer names:");
+        loggerE?.LogDebug($"Layer names:");
         foreach (var name in names)
         {
-            logger.LogDebug(name);
+            loggerE?.LogDebug(name);
         }
     }
 }

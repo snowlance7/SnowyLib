@@ -18,6 +18,7 @@ namespace SnowyLib
     {
         public static Plugin PluginInstance { get; private set; } = null!;
         public static ManualLogSource logger { get; private set; } = null!;
+        public static ManualLogSource? loggerE => Utils.extendedLogging ? logger : null;
 
         private readonly Harmony harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
         public static PlayerControllerB localPlayer { get { return StartOfRound.Instance.localPlayerController; } }
@@ -26,16 +27,12 @@ namespace SnowyLib
         
         public static AssetBundle ModAssets = null!;
 
-        public static ConfigEntry<bool> cfgTesting = null!;
-
         private void Awake()
         {
             if (PluginInstance == null)
             {
                 PluginInstance = this;
             }
-
-            cfgTesting = Config.Bind("Debugging", "Testing", false, "For debugging purposes");
 
             logger = PluginInstance.Logger;
 

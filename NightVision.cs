@@ -51,7 +51,7 @@ public class NightVision : MonoBehaviour
     public static void SetIntensity(float intensity)
     {
         Intensity = Mathf.Clamp01(intensity);
-        logger.LogDebug("NightVision Intensity set to " + Intensity);
+        loggerE?.LogDebug("NightVision Intensity set to " + Intensity);
         Instance.NearLight.intensity = 10000 * Intensity;
         Instance.FarLight.intensity = 110000 * Intensity;
     }
