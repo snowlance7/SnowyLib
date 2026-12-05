@@ -1,5 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
+using static SnowyLib.Plugin;
 
 namespace SnowyLib
 {
@@ -15,6 +17,15 @@ namespace SnowyLib
 
         void Awake()
         {
+            var rectMask = GetComponentInParent<RectMask2D>();
+
+            if (rectMask == null)
+            {
+                logger.LogError($"{nameof(VerticalSmartMarquee)} requires a RectMask2D on a parent GameObject!");
+                enabled = false;
+                return;
+            }
+
             _transform = GetComponent<RectTransform>();
             _parent = transform.parent.GetComponent<RectTransform>();
         }

@@ -1,38 +1,48 @@
 ﻿using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SnowyLib
 {
     public class VerticalSmartMarquee : MonoBehaviour
     {
-        RectTransform _transform = null!, _parent = null!;
+        RectTransform _transform = null!;
+        RectTransform _parent = null!;
 
-        [SerializeField] float _stoppedTime = 1f, _movingTime = 2f;
+        [SerializeField] float stopTime = 1f;
+        [SerializeField] float duration = 2f;
 
-        [SerializeField] bool snapBottom;
+        [SerializeField] bool snapStart;
 
-        Coroutine? _currentAnim;
+        [SerializeField] bool invertDirection;
+
+        Coroutine? routine;
 
         void Awake()
         {
             _transform = GetComponent<RectTransform>();
             _parent = transform.parent.GetComponent<RectTransform>();
+
+            if (GetComponentInParent<RectMask2D>() == null)
+                _parent.gameObject.AddComponent<RectMask2D>();
+
+            GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         }
 
         void Update()
         {
             if (_parent.rect.height < _transform.rect.height)
             {
-                if (_currentAnim != null)
+                if (routine != null)
                     return;
 
-                _transform.anchoredPosition = new Vector2(_transform.anchoredPosition.x, (_transform.rect.height - _parent.rect.height) / 2f);
-                _currentAnim = StartCoroutine(DoAnimation());
+                _transform.anchoredPosition = new Vector2(_transform.anchoredPosition.x, invertDirection ? (_transform.rect.height - _parent.rect.height)/* / 2f*/ : 0);
+                routine = StartCoroutine(DoAnimation());
             }
-            else if (_currentAnim != null)
+            else if (routine != null)
             {
-                StopCoroutine(_currentAnim);
-                _currentAnim = null;
+                StopCoroutine(routine);
+                routine = null;
                 _transform.localPosition = Vector3.zero;
             }
         }
@@ -40,16 +50,16 @@ namespace SnowyLib
         IEnumerator DoAnimation()
         {
             // Wait X seconds
-            yield return new WaitForSeconds(_stoppedTime);
+            yield return new WaitForSeconds(stopTime);
 
             float t = 0;
 
             float distance = _transform.rect.height - _parent.rect.height;
 
-            Vector3 step = Vector3.down * distance / _movingTime;
+            Vector3 step = (invertDirection ? Vector3.down : Vector3.up) * distance / duration;
 
-            // Move up for Y seconds
-            while (t < _movingTime)
+            // Move for Y seconds
+            while (t < duration)
             {
                 t += Time.deltaTime;
 
@@ -59,11 +69,11 @@ namespace SnowyLib
             }
 
             // Wait for X seconds
-            yield return new WaitForSeconds(_stoppedTime);
+            yield return new WaitForSeconds(stopTime);
 
-            if (!snapBottom)
+            if (!snapStart)
             {
-                // Move back down for Y seconds
+                // Move back for Y seconds
                 while (t > 0)
                 {
                     t -= Time.deltaTime;
@@ -74,7 +84,7 @@ namespace SnowyLib
                 }
             }
 
-            _currentAnim = null;
+            routine = null;
         }
     }
 }
