@@ -103,12 +103,15 @@ namespace SnowyLib
             return grabObj;
         }
 
-        public static GameObject? SpawnMapObject(NamespacedKey<DawnMapObjectInfo> key, Vector3 position, Quaternion rotation = default, Transform? parentTo = null, bool destroyWithScene = true)
+        public static GameObject? SpawnMapObject(NamespacedKey<DawnMapObjectInfo> key, Vector3 position, Quaternion rotation = default, Transform? parentTo = null, bool destroyWithScene = true, bool alignWithTerrain = false)
         {
             if (!IsServerOrHost) { return null; }
             var prefab = LethalContent.MapObjects[key].GetMapObjectPrefab();
             if (prefab == null) { logger.LogError($"Couldnt find prefab for {key}"); return null; }
             GameObject obj = UnityEngine.Object.Instantiate(prefab, position, rotation, parentTo);
+            
+            if (alignWithTerrain)
+
             obj.GetComponent<NetworkObject>().Spawn(destroyWithScene: destroyWithScene);
             return obj;
         }

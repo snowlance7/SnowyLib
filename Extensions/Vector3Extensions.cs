@@ -8,11 +8,20 @@ namespace SnowyLib
 {
     public static class Vector3Extensions
     {
-        public static Vector3 GetFloorPosition(this Vector3 position, float verticalOffset = 0)
+        public static Vector3 GetFloorPosition(this Vector3 position, float verticalOffset = 0.04f, float maxDistance = 80f, int mask = 268437761)
         {
-            if (Physics.Raycast(position, -Vector3.up, out var hitInfo, 80f, 268437761, QueryTriggerInteraction.Ignore))
+            if (Physics.Raycast(position, -Vector3.up, out var hitInfo, maxDistance, mask, QueryTriggerInteraction.Ignore))
             {
-                return hitInfo.point + Vector3.up * 0.04f + verticalOffset * Vector3.up;
+                return hitInfo.point + verticalOffset * Vector3.up;
+            }
+            return position;
+        }
+
+        public static Vector3 GetFloorPosition(this Vector3 position, out RaycastHit hitInfo, float verticalOffset = 0.04f, float maxDistance = 80f, int mask = 268437761)
+        {
+            if (Physics.Raycast(position, -Vector3.up, out hitInfo, maxDistance, mask, QueryTriggerInteraction.Ignore))
+            {
+                return hitInfo.point + verticalOffset * Vector3.up;
             }
             return position;
         }
