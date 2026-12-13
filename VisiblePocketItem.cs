@@ -6,6 +6,7 @@ public abstract class VisiblePocketItem : PhysicsProp
 {
     public abstract Vector3 PocketedPositionOffset { get; }
     public abstract Vector3 PocketedRotationOffset { get; }
+    public abstract Vector3 PocketedScale { get; }
     public abstract Transform PocketedParentObject { get; }
 
     public override void LateUpdate()
