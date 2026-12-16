@@ -1136,7 +1136,7 @@ public static partial class Utils
         player.ItemOnlySlot.isInFactory = player.isInsideFactory;
     }
 
-    public static string GetClockTime(float dayTime)
+    public static string GetClockTime(float dayTime, bool includeAmPm = true)
     {
         TimeOfDay tod = TimeOfDay.Instance;
         float timeNormalized = dayTime / tod.totalTime;
@@ -1145,7 +1145,7 @@ public static partial class Utils
         string amPM = " AM";
         if (num2 >= 24)
         {
-            return "12:00 AM";
+            return "12:00" + (includeAmPm ? " AM" : "");
         }
         if (num2 < 12)
         {
@@ -1160,7 +1160,7 @@ public static partial class Utils
             num2 %= 12;
         }
         int num3 = num % 60;
-        return $"{num2:00}:{num3:00}".TrimStart('0') + amPM;
+        return $"{num2:00}:{num3:00}".TrimStart('0') + (includeAmPm ? amPM : "");
     }
 
     public static void SyncGroupCredits(int newGroupCredits)
